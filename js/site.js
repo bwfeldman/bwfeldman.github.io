@@ -14,7 +14,7 @@
   // The form is the same on every page. To make it deliver email once the site
   // is hosted, set FORM_ENDPOINT to a form service URL (for example Formspree,
   // Basin or Netlify Forms). Until then, submissions are only shown on screen.
-  const FORM_ENDPOINT = '';
+  const FORM_ENDPOINT = 'https://formspree.io/f/mwlbnwae';
 
   const dialog = document.getElementById('contact');
   const form = dialog && dialog.querySelector('form');
@@ -46,10 +46,27 @@
     dialog.addEventListener('click', (e) => { if (e.target === dialog) closeForm(); });
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
+      const btn = form.querySelector('[type="submit"], button:not([type])');
+      let err = form.querySelector('.form-error');
+      if (err) err.remove();
       if (FORM_ENDPOINT) {
+        if (btn) btn.disabled = true;
+        let ok = false;
         try {
-          await fetch(FORM_ENDPOINT, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
-        } catch (err) { /* fall through to thanks; nothing else we can do client-side */ }
+          const data = new FormData(form);
+          data.append('_subject', 'New "Book a call" request from benjaminfeldman.org');
+          const res = await fetch(FORM_ENDPOINT, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+          ok = res.ok;
+        } catch (e2) { ok = false; }
+        if (btn) btn.disabled = false;
+        if (!ok) {
+          err = document.createElement('p');
+          err.className = 'form-error';
+          err.setAttribute('role', 'alert');
+          err.textContent = 'Sorry, your message didn\u2019t send. Please try again in a moment.';
+          form.appendChild(err);
+          return;
+        }
       }
       form.reset();
       form.hidden = true;

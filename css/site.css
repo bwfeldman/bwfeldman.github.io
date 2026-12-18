@@ -347,3 +347,6 @@ dialog.contact::backdrop{background:rgba(43,38,34,.55)}
 .shots.c5 .cap{font-size:18px}
 @media (max-width:860px){.shots.c4,.shots.c5{grid-template-columns:repeat(2,minmax(0,1fr));max-width:none}}
 .full-cs{margin-top:14px;font-weight:600;font-size:17px}
+
+/* Contact form send error */
+.form-error { color: #9a3b2a; font-size: .95rem; margin: .5rem 0 0; }
