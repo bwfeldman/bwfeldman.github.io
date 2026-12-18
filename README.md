@@ -13,7 +13,6 @@ Shared styles are in `css/site.css`; the menu, the Book a call form and the clie
 
 ## Placeholders still to fill
 Search the HTML for `class="placeholder"`:
-- Headshot (Home, My Approach): replace the `.photo-slot` div with an `<img>`.
 - Client logos: replace the text in each `.logo-slot` with an `<img>` of the full-color logo.
 - Service timelines (Services), "What's included" for each pricing option (Pricing).
 - FAQ answers on time zones, agencies and NDAs (Pricing).
