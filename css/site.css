@@ -362,3 +362,5 @@ dialog.contact::backdrop{background:rgba(43,38,34,.55)}
 .polaroid .photo-wrap{position:relative;overflow:hidden}
 .polaroid .frame:has(img.photo) .cap{color:#3E352D}
 .polaroid .frame:has(img.photo){border:1px solid rgba(150,120,80,.18)}
+.client .logo-slot.has-img{background:#fff;padding:10px 14px}
+.client .logo-slot.has-img img{max-height:60px;max-width:100%;width:auto;height:auto}
