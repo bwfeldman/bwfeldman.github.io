@@ -21,4 +21,4 @@ Search the HTML for `class="placeholder"`:
 - Footer email and LinkedIn link (every page).
 
 ## Contact form
-"Book a call" opens the same form on every page. It needs a form service to deliver messages: set `FORM_ENDPOINT` at the top of `js/site.js` to the service's URL (for example Formspree or Basin). Until then the form only shows a thank-you message.
+"Book a call" opens the same form on every page. It sends through Formspree: `FORM_ENDPOINT` at the top of `js/site.js`.
